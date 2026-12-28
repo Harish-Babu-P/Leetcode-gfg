@@ -12,7 +12,7 @@
 class Solution {
 public:
     bool isUnivalTree(TreeNode* root) {
-        if(root==NULL || (root->left==NULL && root->right==NULL)) return true;
+        if(root==NULL ) return true;
         int v = root->val;
         if(root->left && root->left->val != v) return false;
         if(root->right && root->right->val != v) return false;
