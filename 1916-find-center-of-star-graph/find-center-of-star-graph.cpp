@@ -2,14 +2,8 @@ class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
         int n = edges.size()+1;
-        vector<vector<int>> adj(n+1);
-        for(auto it:edges){
-            adj[it[0]].push_back(it[1]);
-            adj[it[1]].push_back(it[0]);
-        }
-        for(int i=1;i<=n;i++){
-            if(adj[i].size() == n - 1) return i;
-        }
-        return -1;
+        int a1 = edges[0][0] , a2 = edges[0][1] , b1 =edges[1][0] , b2 = edges[1][1];
+        if(a1==b1 || a1==b2) return a1;
+        else return a2;
     }
 };
